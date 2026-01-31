@@ -1,0 +1,113 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+  
+    <div class="col-8 offset-2">
+           <br/><br/>
+     
+      
+    <h3>Add your new Listing</h3>
+
+    <form method="POST" action="/listings"
+     novalidate class="needs-validation" 
+    enctype="multipart/form-data">
+
+        <!-- title -->
+    <div class="mb-3" >
+        <label for="title" class="form-label">Title </label> 
+        <input 
+          name="listing[title]" 
+          placeholder="Add a Cachy title"
+          type="text" 
+          class="form-control" 
+          required
+          >
+          <div class="valid-feedback">
+           Title looks good!
+          </div>
+          <div class="invalid-feedback">Please enter a title</div>
+    </div>
+
+    <!-- description -->
+    <div class="mb-3">
+        <label for="description" class="form-label">Desription</label>
+        <textarea 
+        name="listing[description]"  
+          placeholder="describe about your listing"
+          class="form-control" required></textarea>
+          
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Description should be valid</div>
+          
+          
+    </div>
+           <!-- image nested  -->
+         <!-- <div class="mb-3">
+             <label for="image" class="form-label">Image Link </label>
+             <input name="listing[image]"
+              placeholder="enter image URL/Link"
+               type="text"
+                class="form-control"/>
+        
+         <div class="row"> -->
+
+         <!-- // image uploaded criteria -->
+         <div class="mb-3">
+             <label for="image" class="form-label">Upload Listing Image </label>
+             <input name="listing[image]"
+               type="file"
+                class="form-control"
+                required/>
+        
+         <div class="row">
+             
+       <div class="mb-3 col-md-4">
+           <label for="price" class="form-label">Price </label>
+           <input name="listing[price]" 
+           placeholder="1200" 
+           class="form-control"
+           required 
+           />
+            <div class="invalid-feedback">Price should be valid</div>
+       </div>
+
+       <div class="mb-3 col-md-4">
+        <label for="country" class="form-label">Country </label><br/>
+        <input name="listing[country]" 
+        placeholder="India"  
+        class="form-control" required
+        />
+         <div class="invalid-feedback">Enter a Country Name</div>
+       </div>
+       </div>
+         <div class="mb-3">
+            <label for="location" class="form-label">Location </label>
+            <input name="listing[location]" 
+            placeholder="Japur, Agra, Mathura..." 
+            type="text"
+            class="form-control"
+            required
+            />
+             <div class="invalid-feedback">Ecter a Correct Location</div>
+         </div>
+        <button class="btn btn-dark add-btn mt-3">Add</button>
+    </form>
+    <script>
+(function () {
+  'use strict'
+  var forms = document.querySelectorAll('.needs-validation')
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+})();
+</script>
+
+   
+</div>
+</div>
